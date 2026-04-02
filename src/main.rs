@@ -36,7 +36,7 @@ async fn main() {
 
     let username = args.username;
 
-    println!("{:@^30}", " GITHUB SEACHER USER ");
+    println!("{:@^30}", " GITHUB USER SEARCH ");
     match search_github_user(&username).await {
         Ok(user) => {
             println!("Username: {}", user.login);

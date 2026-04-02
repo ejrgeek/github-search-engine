@@ -34,3 +34,7 @@ Followers: 116
 - `tokio --features full`
 - `clap --features derive`
 
+
+
+## Future proposal:
+Create a user scraper CLI across various social media platforms.
