@@ -1,5 +1,5 @@
 [package]
-name = "github-search-engine"
+name = "github_search_engine"
 version = "0.1.0"
 edition = "2024"
 

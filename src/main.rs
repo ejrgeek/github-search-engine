@@ -1,34 +1,7 @@
 use clap::Parser;
-use serde::Deserialize;
 
-#[derive(Parser, Debug)]
-#[command(version, about)]
-struct Args {
-    #[arg(short, long)]
-    username: String,
-}
-
-#[derive(Deserialize, Debug)]
-struct User {
-    login: String,
-    name: Option<String>,
-    public_repos: u32,
-    followers: u32,
-}
-
-async fn search_github_user(username: &str) -> Result<User, reqwest::Error> {
-    let url: String = format!("https://api.github.com/users/{}", username);
-
-    let response = reqwest::Client::new()
-        .get(&url)
-        .header("User-Agent", "github-searcher")
-        .send()
-        .await?;
-
-    let user = response.error_for_status()?.json::<User>().await?;
-
-    Ok(user)
-}
+use github_search_engine::Args;
+use github_search_engine::search_github_user;
 
 #[tokio::main]
 async fn main() {
